@@ -1,0 +1,21 @@
+services:
+  donget:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: donget-service
+    restart: on-failure
+    env_file:
+      - .env
+    ports:
+      - 3000:3000
+    volumes:
+      - ./src:/app/src
+    networks:
+      - donget_net
+
+networks:
+  donget_net:
+    driver: bridge
+volumes:
+  donget_pgdata:
